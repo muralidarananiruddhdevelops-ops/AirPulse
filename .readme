@@ -1,0 +1,331 @@
+# AirPulse - End-to-End Air Quality Data Engineering Platform
+
+AirPulse is a fully Dockerized end-to-end data engineering platform that automates the ingestion, transformation, orchestration, and visualization of global air quality data.
+
+The project fetches real-time pollution measurements from the OpenAQ API, stores them in PostgreSQL, transforms them using dbt, orchestrates the entire pipeline with Apache Airflow, and presents interactive analytics through a Streamlit dashboard.
+
+---
+
+## Project Architecture
+
+```
+                    +----------------------+
+                    |     OpenAQ API       |
+                    +----------+-----------+
+                               |
+                               |
+                        Extract Layer
+                         (extract.py)
+                               |
+                               |
+                     Raw JSON Data Lake
+                     (/data/raw/*.json)
+                               |
+                               |
+                        Load Layer
+                          (load.py)
+                               |
+                               |
+                    PostgreSQL Data Warehouse
+                               |
+                               |
+                     dbt Transformation Layer
+         (Staging → Intermediate → Analytics Marts)
+                               |
+                               |
+                  Apache Airflow Orchestration
+                               |
+                               |
+                   Streamlit Analytics Dashboard
+```
+
+Entire platform deployed using **Docker Compose**.
+
+---
+
+# Features
+
+- Automated data extraction from OpenAQ API
+- Raw JSON data lake
+- PostgreSQL warehouse
+- dbt transformation layer
+- Data quality testing using dbt
+- Apache Airflow orchestration
+- Interactive Streamlit dashboard
+- Dockerized deployment
+- Environment variable based configuration
+
+---
+
+# Tech Stack
+
+| Layer | Technology |
+|---------|------------|
+| Programming | Python |
+| Data Source | OpenAQ API |
+| Storage | PostgreSQL |
+| Transformation | dbt |
+| Workflow | Apache Airflow |
+| Dashboard | Streamlit |
+| Deployment | Docker & Docker Compose |
+| Version Control | Git |
+
+---
+
+# Project Structure
+
+```
+AirPulse/
+
+│
+├── airpulse_dbt/
+│   ├── models/
+│   ├── macros/
+│   ├── dbt_project.yml
+│   └── profiles.yml
+│
+├── dashboard/
+│   └── app.py
+│
+├── dags/
+│   └── airpulse_pipeline.py
+│
+├── data/
+│   └── raw/
+│
+├── scripts/
+│   ├── extract.py
+│   └── load.py
+│
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml
+├── poetry.lock
+├── .env.example
+└── README.md
+```
+
+---
+
+# Pipeline Workflow
+
+The Airflow DAG executes the following tasks sequentially:
+
+```
+Extract Data
+      │
+      ▼
+Load into PostgreSQL
+      │
+      ▼
+dbt Run
+      │
+      ▼
+dbt Test
+```
+
+---
+
+# Dashboard Features
+
+The Streamlit dashboard provides
+
+- KPI Summary
+- City-wise Pollution Comparison
+- Pollutant Trend Analysis
+- Interactive Filters
+- Raw Data Explorer
+- CSV Export
+
+---
+
+# Running the Project
+
+## 1. Clone Repository
+
+```bash
+git clone https://github.com/muralidarananiruddhdevelops-ops/AirPulse.git
+
+cd AirPulse
+```
+
+---
+
+## 2. Create Environment File
+
+Rename
+
+```
+.env.example
+```
+
+to
+
+```
+.env
+```
+
+Update the OpenAQ API key.
+
+Example:
+
+```env
+API_KEY=YOUR_API_KEY
+
+DB_HOST=postgres
+DB_NAME=airquality
+DB_USER=airpulse
+DB_PASSWORD=airpulse123
+DB_PORT=5432
+
+POSTGRES_DB=airquality
+POSTGRES_USER=airpulse
+POSTGRES_PASSWORD=airpulse123
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+```
+
+---
+
+## 3. Build Containers
+
+```bash
+docker compose up --build
+```
+
+---
+
+## 4. Access Services
+
+### Airflow
+
+http://localhost:8080
+
+### Dashboard
+
+http://localhost:8501
+
+---
+
+# 📈 Data Flow
+
+```
+OpenAQ API
+
+↓
+
+Raw JSON
+
+↓
+
+PostgreSQL
+
+↓
+
+dbt Models
+
+↓
+
+Analytics Tables
+
+↓
+
+Streamlit Dashboard
+```
+
+---
+
+# 📚 dbt Models
+
+### Staging
+
+- stg_measurements_dbt
+
+Purpose
+
+- Standardization
+- Data Cleaning
+
+---
+
+### Intermediate
+
+- int_measurements_clean
+
+Purpose
+
+- Business logic
+- Data normalization
+
+---
+
+### Marts
+
+- daily_pollution_summary
+- city_daily_summary
+- pollutant_daily_summary
+
+Purpose
+
+Analytics-ready datasets
+
+---
+
+# 📦 Docker Services
+
+The Docker Compose configuration starts
+
+- PostgreSQL
+- Apache Airflow
+- Streamlit Dashboard
+
+Each service communicates over Docker's internal network.
+
+---
+
+# 🔑 Environment Variables
+
+The project uses environment variables for
+
+- API Keys
+- Database Credentials
+- Host Configuration
+
+No secrets are stored inside the repository.
+
+---
+
+# 🎯 Learning Outcomes
+
+This project demonstrates
+
+- REST API Integration
+- Data Engineering Pipelines
+- Data Warehousing
+- SQL Transformations
+- Workflow Orchestration
+- Docker Containerization
+- Dashboard Development
+- End-to-End Analytics Engineering
+
+---
+
+# 🔮 Future Improvements
+
+- CI/CD using GitHub Actions
+- Cloud deployment on AWS
+- Object storage using MinIO/S3
+- Data quality monitoring
+- Great Expectations integration
+- Incremental dbt models
+- Kubernetes deployment
+
+---
+
+# 👤 Author
+
+Aniruddh Muralidaran
+
+MBA - Digital Transformation
+
+NMIMS School of Business, Mumbai

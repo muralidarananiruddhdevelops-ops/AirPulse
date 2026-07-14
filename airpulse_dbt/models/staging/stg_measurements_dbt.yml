@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_measurements_dbt
+
+    columns:
+
+      - name: city
+        tests:
+          - not_null
+
+      - name: sensor_id
+        tests:
+          - not_null
+
+      - name: parameter
+        tests:
+          - not_null
+
+      - name: datetime_utc
+        tests:
+          - not_null

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: airquality
+    schema: public
+
+    tables:
+      - name: stg_measurements

@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Airflow
+airflow.db
+logs/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Data
+data/raw/
+
+# Docker
+*.pid

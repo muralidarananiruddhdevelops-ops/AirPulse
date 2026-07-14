@@ -1,0 +1,85 @@
+services:
+
+  postgres:
+    image: postgres:16
+
+    container_name: airpulse_postgres
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  airflow:
+
+    build:
+      context: .
+
+    container_name: airpulse_airflow
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: "/app/dags"
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    depends_on:
+      - postgres
+
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow standalone
+      "
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - ./dags:/app/dags
+      - ./scripts:/app/scripts
+      - ./airpulse_dbt:/app/airpulse_dbt
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+  dashboard:
+
+    build:
+      context: .
+
+    container_name: airpulse_dashboard
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    depends_on:
+      - postgres
+
+    command: >
+      streamlit run dashboard/app.py
+      --server.address=0.0.0.0
+
+    ports:
+      - "8501:8501"
+
+    volumes:
+      - ./dashboard:/app/dashboard
+
+volumes:
+  postgres_data:

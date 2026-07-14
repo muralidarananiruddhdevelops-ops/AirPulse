@@ -1,0 +1,11 @@
+.venv
+__pycache__
+.pytest_cache
+target
+logs
+.git
+.vscode
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
